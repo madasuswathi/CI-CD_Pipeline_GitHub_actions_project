@@ -2,7 +2,7 @@
 const API = "/api";
 
 function getToken() {
-    return localStorage.getItem("farmfresh_token");
+    return getAuthToken();
 }
 
 function formatPrice(price) {
@@ -323,6 +323,8 @@ async function addToCart(productId, button) {
                 quantity: 1
             })
         });
+
+        if (handleAuthFailure(response)) return;
 
         const result = await response.json();
 

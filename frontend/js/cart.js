@@ -2,7 +2,7 @@
 const CART_API = "/api/cart";
 
 function cartToken() {
-    return localStorage.getItem("farmfresh_token");
+    return getAuthToken();
 }
 
 function money(value) {
@@ -31,6 +31,8 @@ async function loadCart() {
                 "Authorization": `Bearer ${cartToken()}`
             }
         });
+
+        if (handleAuthFailure(response)) return;
 
         const cart = await response.json();
 
@@ -119,15 +121,20 @@ function updateSummary(subtotal) {
 async function changeQuantity(cartId, quantity) {
     if (quantity < 1) return;
 
+    const token = cartToken();
+    if (!token) return;
+
     try {
         const response = await fetch(`${CART_API}/${cartId}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${cartToken()}`
+                "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify({ quantity })
         });
+
+        if (handleAuthFailure(response)) return;
 
         const data = await response.json();
 
@@ -145,13 +152,18 @@ async function changeQuantity(cartId, quantity) {
 async function removeCartItem(cartId) {
     if (!confirm("Remove this product from your cart?")) return;
 
+    const token = cartToken();
+    if (!token) return;
+
     try {
         const response = await fetch(`${CART_API}/${cartId}`, {
             method: "DELETE",
             headers: {
-                "Authorization": `Bearer ${cartToken()}`
+                "Authorization": `Bearer ${token}`
             }
         });
+
+        if (handleAuthFailure(response)) return;
 
         const data = await response.json();
 

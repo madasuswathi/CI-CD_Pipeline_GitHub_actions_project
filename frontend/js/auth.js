@@ -4,6 +4,14 @@ const AUTH_API = "/api/auth";
 document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.getElementById("login-form");
     const registerForm = document.getElementById("register-form");
+    const loginMessage = document.getElementById("login-message");
+    const authMessage = sessionStorage.getItem("farmfresh_auth_message");
+
+    if (authMessage && loginMessage) {
+        loginMessage.textContent = authMessage;
+        loginMessage.className = "form-message error";
+        sessionStorage.removeItem("farmfresh_auth_message");
+    }
 
     if (loginForm) {
         loginForm.addEventListener("submit", handleLogin);

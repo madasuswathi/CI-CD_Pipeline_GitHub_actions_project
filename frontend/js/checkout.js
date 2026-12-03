@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 async function placeOrder(event) {
     event.preventDefault();
 
-    const token = localStorage.getItem("farmfresh_token");
+    const token = getAuthToken();
     const address = document.getElementById("delivery-address").value.trim();
     const message = document.getElementById("checkout-message");
 
@@ -31,6 +31,8 @@ async function placeOrder(event) {
             },
             body: JSON.stringify({ address })
         });
+
+        if (handleAuthFailure(response)) return;
 
         const data = await response.json();
 
